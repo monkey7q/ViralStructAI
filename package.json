@@ -1,5 +1,12 @@
 {
   "name": "attentioncut",
   "private": true,
-  "packageManager": "pnpm@10.11.0"
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "dev": "pnpm --filter @attentioncut/web dev",
+    "build": "pnpm --filter @attentioncut/web build",
+    "lint": "pnpm --filter @attentioncut/web lint",
+    "prisma:generate": "pnpm --filter @attentioncut/web prisma generate",
+    "prisma:push": "pnpm --filter @attentioncut/web prisma db push"
+  }
 }
