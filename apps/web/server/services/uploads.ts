@@ -1,32 +1,27 @@
 import { AssetType } from "@attentioncut/shared";
 import { promises as fs } from "node:fs";
-import path from "node:path";
 import { db } from "@/server/db";
-
-function getStorageRoot() {
-  return path.resolve(process.cwd(), process.env.STORAGE_DIR || "storage");
-}
-
-function sanitizeFileName(fileName: string) {
-  return fileName.replace(/[<>:\"/\\|?*\u0000-\u001F]/g, "_");
-}
-
-async function ensureDirectory(dirPath: string) {
-  await fs.mkdir(dirPath, { recursive: true });
-}
+import {
+  ensureDirectory,
+  getReferenceVideosDir,
+  getUserAssetsDir,
+  sanitizeFileName,
+} from "@/server/utils/storage";
 
 async function writeFileToProjectDir(
   projectId: string,
   bucket: "reference-videos" | "user-assets",
   file: File,
 ) {
-  const root = getStorageRoot();
-  const dirPath = path.join(root, "projects", projectId, bucket);
+  const dirPath =
+    bucket === "reference-videos"
+      ? getReferenceVideosDir(projectId)
+      : getUserAssetsDir(projectId);
   await ensureDirectory(dirPath);
 
   const fileName = sanitizeFileName(file.name || `${bucket}.bin`);
   const storedFileName = `${Date.now()}-${fileName}`;
-  const absolutePath = path.join(dirPath, storedFileName);
+  const absolutePath = `${dirPath}\\${storedFileName}`;
   const buffer = Buffer.from(await file.arrayBuffer());
 
   await fs.writeFile(absolutePath, buffer);
@@ -71,6 +66,7 @@ export async function createReferenceVideo(projectId: string, file: File) {
       mimeType: stored.mimeType,
       fileSize: BigInt(stored.fileSize),
       status: "uploaded",
+      preprocessStatus: "pending",
     },
   });
 }
@@ -88,6 +84,7 @@ export async function createUserAsset(projectId: string, file: File) {
       fileSize: BigInt(stored.fileSize),
       assetType: inferAssetType(file),
       status: "uploaded",
+      preprocessStatus: "pending",
     },
   });
 }
@@ -103,5 +100,17 @@ export async function listUserAssets(projectId: string) {
   return db.userAsset.findMany({
     where: { projectId },
     orderBy: { createdAt: "desc" },
+  });
+}
+
+export async function getReferenceVideoById(projectId: string, referenceVideoId: string) {
+  return db.referenceVideo.findFirst({
+    where: { id: referenceVideoId, projectId },
+  });
+}
+
+export async function getUserAssetById(projectId: string, assetId: string) {
+  return db.userAsset.findFirst({
+    where: { id: assetId, projectId },
   });
 }

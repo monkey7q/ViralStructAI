@@ -6,6 +6,10 @@ function normalizeJsonValue(value: unknown): unknown {
     return value.toString();
   }
 
+  if (value instanceof Date) {
+    return value.toISOString();
+  }
+
   if (Array.isArray(value)) {
     return value.map(normalizeJsonValue);
   }
@@ -54,6 +58,61 @@ export function toErrorResponse(error: unknown) {
         },
       },
       { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "REFERENCE_VIDEO_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "reference video not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "USER_ASSET_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "user asset not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "UNSUPPORTED_ASSET_TYPE") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "UNSUPPORTED_ASSET_TYPE",
+          message: "only video assets can be preprocessed in step 3",
+        },
+      },
+      { status: 400 },
+    );
+  }
+
+  if (
+    error instanceof Error &&
+    (error.message === "FFPROBE_NOT_AVAILABLE" || error.message === "FFMPEG_NOT_AVAILABLE")
+  ) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "DEPENDENCY_MISSING",
+          message: error.message.toLowerCase().replaceAll("_", " "),
+        },
+      },
+      { status: 500 },
     );
   }
 

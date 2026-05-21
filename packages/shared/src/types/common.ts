@@ -1,4 +1,9 @@
 import type { AssetType } from "../constants/assets";
+import type {
+  PreprocessArtifactType,
+  PreprocessSourceType,
+  PreprocessStatus,
+} from "../constants/preprocess";
 import type { TaskStatus, TaskType } from "../constants/tasks";
 
 export type Id = string;
@@ -20,6 +25,14 @@ export type ReferenceVideoRecord = UploadResource & {
   width?: number | null;
   height?: number | null;
   fps?: number | null;
+  hasAudio?: boolean | null;
+  videoCodec?: string | null;
+  audioCodec?: string | null;
+  bitRate?: number | null;
+  rotation?: number | null;
+  aspectRatio?: string | null;
+  containerFormat?: string | null;
+  preprocessStatus: PreprocessStatus;
 };
 
 export type UserAssetRecord = UploadResource & {
@@ -27,6 +40,15 @@ export type UserAssetRecord = UploadResource & {
   durationMs?: number | null;
   width?: number | null;
   height?: number | null;
+  fps?: number | null;
+  hasAudio?: boolean | null;
+  videoCodec?: string | null;
+  audioCodec?: string | null;
+  bitRate?: number | null;
+  rotation?: number | null;
+  aspectRatio?: string | null;
+  containerFormat?: string | null;
+  preprocessStatus: PreprocessStatus;
 };
 
 export type TaskRecord = {
@@ -42,4 +64,16 @@ export type TaskRecord = {
   updatedAt: string;
   startedAt?: string | null;
   finishedAt?: string | null;
+};
+
+export type PreprocessArtifactRecord = {
+  id: Id;
+  projectId: Id;
+  sourceType: PreprocessSourceType;
+  sourceId: Id;
+  artifactType: PreprocessArtifactType;
+  filePath: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
 };

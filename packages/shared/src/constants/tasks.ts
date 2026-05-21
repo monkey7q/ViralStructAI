@@ -3,6 +3,7 @@ export const TASK_STATUSES = ["pending", "processing", "success", "failed"] as c
 export type TaskStatus = (typeof TASK_STATUSES)[number];
 
 export const TASK_TYPES = [
+  "preprocess",
   "analyze",
   "template",
   "gap_analysis",
