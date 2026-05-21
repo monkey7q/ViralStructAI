@@ -17,6 +17,7 @@ model Project {
   userAssets      UserAsset[]
   tasks           Task[]
   preprocessArtifacts PreprocessArtifact[]
+  analysisResults AnalysisResult[]
 }
 
 model ReferenceVideo {
@@ -43,6 +44,7 @@ model ReferenceVideo {
   updatedAt        DateTime @updatedAt
   project          Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   tasks            Task[]
+  analysisResult   AnalysisResult?
 
   @@index([projectId])
 }
@@ -113,4 +115,29 @@ model PreprocessArtifact {
   @@index([projectId])
   @@index([sourceType, sourceId])
   @@unique([sourceType, sourceId, artifactType])
+}
+
+model AnalysisResult {
+  id                  String   @id @default(cuid())
+  projectId           String
+  referenceVideoId    String   @unique
+  status              String
+  summary             String
+  hookJson            String?
+  segmentsJson        String?
+  rhythmJson          String?
+  sellingPointFlowJson String?
+  ctaJson             String?
+  packagingStyleJson  String?
+  directorNotesJson   String?
+  transcriptPath      String?
+  visualSummaryPath   String?
+  analysisResultPath  String?
+  rawModelOutputPath  String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  referenceVideo      ReferenceVideo @relation(fields: [referenceVideoId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }

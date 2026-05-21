@@ -33,6 +33,10 @@ export function getReferenceVideoDerivedDir(projectId: string, referenceVideoId:
   );
 }
 
+export function getReferenceVideoAnalysisDir(projectId: string, referenceVideoId: string) {
+  return path.join(getReferenceVideoDerivedDir(projectId, referenceVideoId), "analysis");
+}
+
 export function getUserAssetDerivedDir(projectId: string, assetId: string) {
   return path.join(getDerivedRootDir(projectId), "user-assets", assetId);
 }

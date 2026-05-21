@@ -77,3 +77,24 @@ export type PreprocessArtifactRecord = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type AnalysisResultRecord = {
+  id: Id;
+  projectId: Id;
+  referenceVideoId: Id;
+  status: string;
+  summary: string;
+  hook: unknown;
+  segments: unknown[];
+  rhythm: unknown;
+  sellingPointFlow: unknown;
+  cta: unknown;
+  packagingStyle: unknown;
+  directorNotes: unknown;
+  transcriptPath?: string | null;
+  visualSummaryPath?: string | null;
+  analysisResultPath?: string | null;
+  rawModelOutputPath?: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
