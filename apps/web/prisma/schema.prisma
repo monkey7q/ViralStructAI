@@ -11,6 +11,9 @@ model Project {
   id              String           @id @default(cuid())
   name            String
   status          String
+  description     String?
+  coverUrl        String?
+  tagsJson        String?
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
   referenceVideos ReferenceVideo[]
@@ -18,6 +21,13 @@ model Project {
   tasks           Task[]
   preprocessArtifacts PreprocessArtifact[]
   analysisResults AnalysisResult[]
+  structureTemplates StructureTemplate[]
+  assetUnderstandings AssetUnderstanding[]
+  materialGapAnalyses MaterialGapAnalysis[]
+  generationVersions GenerationVersion[]
+  versionComparisons VersionComparison[]
+  evaluationResults  EvaluationResult[]
+  timelinePlans      TimelinePlan[]
 }
 
 model ReferenceVideo {
@@ -45,6 +55,7 @@ model ReferenceVideo {
   project          Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   tasks            Task[]
   analysisResult   AnalysisResult?
+  structureTemplate StructureTemplate?
 
   @@index([projectId])
 }
@@ -74,6 +85,7 @@ model UserAsset {
   updatedAt        DateTime @updatedAt
   project          Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   tasks            Task[]
+  assetUnderstanding AssetUnderstanding?
 
   @@index([projectId])
 }
@@ -138,6 +150,186 @@ model AnalysisResult {
   updatedAt           DateTime @updatedAt
   project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   referenceVideo      ReferenceVideo @relation(fields: [referenceVideoId], references: [id], onDelete: Cascade)
+  structureTemplates  StructureTemplate[]
 
   @@index([projectId])
+}
+
+model StructureTemplate {
+  id                       String   @id @default(cuid())
+  projectId                String
+  referenceVideoId         String   @unique
+  sourceAnalysisResultId   String
+  status                   String
+  name                     String
+  summary                  String
+  templateType             String
+  applicableScenariosJson  String?
+  hookTemplateJson         String?
+  segmentTemplatesJson     String?
+  rhythmTemplateJson       String?
+  sellingPointFlowJson     String?
+  ctaTemplateJson          String?
+  packagingStyleJson       String?
+  materialSlotsJson        String?
+  adaptationRulesJson      String?
+  structureTemplatePath    String?
+  rawModelOutputPath       String?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  project                  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  referenceVideo           ReferenceVideo @relation(fields: [referenceVideoId], references: [id], onDelete: Cascade)
+  sourceAnalysisResult     AnalysisResult @relation(fields: [sourceAnalysisResultId], references: [id], onDelete: Cascade)
+  materialGapAnalyses      MaterialGapAnalysis[]
+  generationVersions       GenerationVersion[]
+  versionComparison        VersionComparison?
+  evaluationResults        EvaluationResult[]
+  timelinePlans            TimelinePlan[]
+
+  @@index([projectId])
+  @@index([sourceAnalysisResultId])
+}
+
+model AssetUnderstanding {
+  id                   String   @id @default(cuid())
+  projectId            String
+  userAssetId          String   @unique
+  status               String
+  summary              String
+  contentType          String
+  speakingPresence     String
+  productPresence      String
+  humanPresence        String
+  detectedCapabilitiesJson String?
+  usableSlotTypesJson  String?
+  limitationsJson      String?
+  understandingPath    String?
+  visualSummaryPath    String?
+  transcriptPath       String?
+  rawModelOutputPath   String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  project              Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userAsset            UserAsset @relation(fields: [userAssetId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model MaterialGapAnalysis {
+  id                    String   @id @default(cuid())
+  projectId             String
+  structureTemplateId   String   @unique
+  status                String
+  summary               String
+  coveredSlotsJson      String?
+  partialSlotsJson      String?
+  missingSlotsJson      String?
+  slotCoverageJson      String?
+  fillSuggestionsJson   String?
+  sourceAssetIdsJson    String?
+  gapAnalysisPath       String?
+  rawModelOutputPath    String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  structureTemplate     StructureTemplate @relation(fields: [structureTemplateId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([structureTemplateId])
+}
+
+model GenerationVersion {
+  id                    String   @id @default(cuid())
+  projectId             String
+  structureTemplateId   String
+  versionType           String
+  status                String
+  summary               String
+  generationStrategy    String
+  segmentsJson          String?
+  ctaPlanJson           String?
+  packagingPlanJson     String?
+  gapResolutionSummary  String
+  risksJson             String?
+  sourceAssetIdsJson    String?
+  generationPath        String?
+  rawModelOutputPath    String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  structureTemplate     StructureTemplate @relation(fields: [structureTemplateId], references: [id], onDelete: Cascade)
+  evaluationResult      EvaluationResult?
+  timelinePlan          TimelinePlan?
+
+  @@index([projectId])
+  @@index([structureTemplateId])
+}
+
+model VersionComparison {
+  id                    String   @id @default(cuid())
+  projectId             String
+  structureTemplateId   String   @unique
+  status                String
+  summary               String
+  versionIdsJson        String?
+  dimensionsJson        String?
+  versionSummariesJson  String?
+  recommendedScenariosJson String?
+  selectionNotes        String
+  comparisonPath        String?
+  rawModelOutputPath    String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  structureTemplate     StructureTemplate @relation(fields: [structureTemplateId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([structureTemplateId])
+}
+
+model EvaluationResult {
+  id                    String   @id @default(cuid())
+  projectId             String
+  structureTemplateId   String
+  generationVersionId   String   @unique
+  status                String
+  summary               String
+  dimensionScoresJson   String?
+  strengthsJson         String?
+  weaknessesJson        String?
+  recommendationsJson   String?
+  overallJudgement      String
+  evaluationPath        String?
+  rawModelOutputPath    String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  structureTemplate     StructureTemplate @relation(fields: [structureTemplateId], references: [id], onDelete: Cascade)
+  generationVersion     GenerationVersion @relation(fields: [generationVersionId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([structureTemplateId])
+}
+
+model TimelinePlan {
+  id                    String   @id @default(cuid())
+  projectId             String
+  structureTemplateId   String
+  generationVersionId   String   @unique
+  status                String
+  summary               String
+  totalDurationMs       Int
+  timelineSegmentsJson  String?
+  ctaPlacementJson      String?
+  editableActionsJson   String?
+  renderHintsJson       String?
+  timelinePath          String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  structureTemplate     StructureTemplate @relation(fields: [structureTemplateId], references: [id], onDelete: Cascade)
+  generationVersion     GenerationVersion @relation(fields: [generationVersionId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([structureTemplateId])
 }

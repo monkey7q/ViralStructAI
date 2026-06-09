@@ -846,6 +846,7 @@ async function callDoubaoVisualSummaryViaPythonSdk(input: {
 export async function callDoubaoTextViaPythonSdk(input: {
   systemPrompt: string;
   userContent: string;
+  timeoutMs?: number;
 }) {
   const config = getDoubaoConfig();
   const workspaceRoot = findWorkspaceRoot();
@@ -878,6 +879,7 @@ export async function callDoubaoTextViaPythonSdk(input: {
       {
         windowsHide: true,
         maxBuffer: 10 * 1024 * 1024,
+        timeout: input.timeoutMs ?? 120000,
         env: {
           ...process.env,
           PYTHONUTF8: "1",

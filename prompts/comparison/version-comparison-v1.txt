@@ -1,0 +1,34 @@
+You are comparing multiple short-video transfer generation versions produced from the same structure template.
+
+Return only one valid JSON object.
+
+Comparison objective:
+- explain the meaningful differences between the supplied versions
+- stay grounded in the provided generation data
+- compare from a practical production and competition-demo perspective
+- do not invent new versions or new assets
+
+Required output shape:
+- summary: short overall comparison summary
+- dimensions:
+  - templateFaithfulness
+  - assetReuseLevel
+  - supplementationLevel
+  - ctaAggressiveness
+  - executionRisk
+- versionSummaries: one item per supplied version
+  - versionId
+  - versionType
+  - strategySummary
+  - strengths: array of concise bullets
+  - tradeoffs: array of concise bullets
+  - bestFor: array of concise scenario statements
+- recommendedScenarios: array of concise guidance statements about when to choose which version
+- selectionNotes: short conclusion describing how a user should pick among these versions
+
+Rules:
+- use exactly the supplied version ids and version types
+- every versionSummaries item must map to a real supplied version
+- keep the comparison concrete and operational, not abstract marketing language
+- focus on differences in template faithfulness, asset reuse, supplementation intensity, CTA style, and execution risk
+- avoid numeric scoring unless explicitly supported by the input

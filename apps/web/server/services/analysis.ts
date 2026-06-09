@@ -298,6 +298,19 @@ function safeParseStoredJson<T>(value: string | null | undefined, fallback: T) {
   }
 }
 
+async function readJsonArtifact<T>(filePath: string | null | undefined) {
+  if (!filePath) {
+    return null;
+  }
+
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
 async function updateTask(
   taskId: string,
   data: {
@@ -434,7 +447,7 @@ async function runReferenceVideoAnalysis(input: {
 
   const analysisModelResult = await callDoubaoTextViaPythonSdk({
     systemPrompt:
-      "You are a short-video structure analyst. Return only valid JSON that matches the requested schema.",
+      "你是一名短视频结构分析师。请只返回符合要求的合法 JSON，且所有可读文本内容使用简体中文。",
     userContent: finalUserPrompt,
   });
 
@@ -665,13 +678,18 @@ export async function getReferenceVideoAnalysisArtifacts(
     return null;
   }
 
+  const transcriptPath = path.join(
+    getReferenceVideoAnalysisDir(projectId, referenceVideoId),
+    "transcript.json",
+  );
+
   return {
-    transcriptPath: path.join(
-      getReferenceVideoAnalysisDir(projectId, referenceVideoId),
-      "transcript.json",
-    ),
+    transcriptPath,
     visualSummaryPath: record.visualSummaryPath,
     analysisResultPath: record.analysisResultPath,
     rawModelOutputPath: record.rawModelOutputPath,
+    transcript: await readJsonArtifact(transcriptPath),
+    visualSummary: await readJsonArtifact(record.visualSummaryPath),
+    analysisResult: await readJsonArtifact(record.analysisResultPath),
   };
 }

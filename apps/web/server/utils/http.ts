@@ -222,6 +222,201 @@ export function toErrorResponse(error: unknown) {
     );
   }
 
+  if (error instanceof Error && error.message === "ANALYSIS_RESULT_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "analysis result not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "STRUCTURE_TEMPLATE_PARSE_ERROR") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "STRUCTURE_TEMPLATE_PARSE_ERROR",
+          message: "model response could not be parsed into structure template json",
+        },
+      },
+      { status: 502 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "STRUCTURE_TEMPLATE_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "structure template not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "PREPROCESS_NOT_READY") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "PREPROCESS_NOT_READY",
+          message: "preprocess artifacts are not ready",
+        },
+      },
+      { status: 409 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "NO_READY_VIDEO_ASSETS") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NO_READY_VIDEO_ASSETS",
+          message: "no preprocessed video user assets available for gap analysis",
+        },
+      },
+      { status: 409 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "ASSET_UNDERSTANDING_PARSE_ERROR") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "ASSET_UNDERSTANDING_PARSE_ERROR",
+          message: "model response could not be parsed into asset understanding json",
+        },
+      },
+      { status: 502 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "MATERIAL_GAP_ANALYSIS_PARSE_ERROR") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "MATERIAL_GAP_ANALYSIS_PARSE_ERROR",
+          message: "model response could not be parsed into material gap analysis json",
+        },
+      },
+      { status: 502 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "MATERIAL_GAP_ANALYSIS_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "material gap analysis not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "GENERATION_VERSION_PARSE_ERROR") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "GENERATION_VERSION_PARSE_ERROR",
+          message: "model response could not be parsed into generation version json",
+        },
+      },
+      { status: 502 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "GENERATION_VERSION_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "generation version not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "TIMELINE_PLAN_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "timeline plan not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "RENDERED_VIDEO_NOT_FOUND") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "rendered video not found",
+        },
+      },
+      { status: 404 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "INSUFFICIENT_GENERATION_VERSIONS") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "INSUFFICIENT_GENERATION_VERSIONS",
+          message: "at least two ready generation versions are required for comparison",
+        },
+      },
+      { status: 409 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "VERSION_COMPARISON_PARSE_ERROR") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "VERSION_COMPARISON_PARSE_ERROR",
+          message: "model response could not be parsed into version comparison json",
+        },
+      },
+      { status: 502 },
+    );
+  }
+
+  if (error instanceof Error && error.message === "EVALUATION_RESULT_PARSE_ERROR") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: {
+          code: "EVALUATION_RESULT_PARSE_ERROR",
+          message: "model response could not be parsed into evaluation result json",
+        },
+      },
+      { status: 502 },
+    );
+  }
+
   if (
     error instanceof Error &&
     (error.message === "FFPROBE_NOT_AVAILABLE" || error.message === "FFMPEG_NOT_AVAILABLE")

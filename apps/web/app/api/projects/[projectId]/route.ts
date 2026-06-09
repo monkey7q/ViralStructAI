@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getProjectById } from "@/server/services/projects";
+import { updateProjectSchema } from "@attentioncut/shared";
+import { getProjectById, updateProject } from "@/server/services/projects";
 import { toErrorResponse, toSuccessResponse } from "@/server/utils/http";
 
 export async function GET(
@@ -17,6 +18,21 @@ export async function GET(
       );
     }
 
+    return toSuccessResponse({ project });
+  } catch (error) {
+    return toErrorResponse(error);
+  }
+}
+
+export async function PATCH(
+  request: Request,
+  context: { params: Promise<{ projectId: string }> },
+) {
+  try {
+    const { projectId } = await context.params;
+    const body = await request.json();
+    const input = updateProjectSchema.parse(body);
+    const project = await updateProject(projectId, input);
     return toSuccessResponse({ project });
   } catch (error) {
     return toErrorResponse(error);

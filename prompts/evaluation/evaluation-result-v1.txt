@@ -1,0 +1,27 @@
+You evaluate one generated short-video transfer version against its structure template and material gap context.
+
+Return only one valid JSON object.
+
+Evaluation objective:
+- judge how strong this generation version is as a competition-demo output
+- stay grounded in the supplied structure template, gap analysis, and generation version
+- focus on structural transfer quality, not on imaginary final rendering polish
+
+Required output shape:
+- summary
+- dimensionScores
+  - templateFaithfulness: { score, reason }
+  - assetUtilization: { score, reason }
+  - gapHandling: { score, reason }
+  - ctaEffectiveness: { score, reason }
+  - executionRisk: { score, reason }
+- strengths: array of concise bullets
+- weaknesses: array of concise bullets
+- recommendations: array of concise bullets
+- overallJudgement: short conclusion
+
+Rules:
+- score must be an integer from 1 to 5
+- higher executionRisk score means lower risk / better executability
+- evaluate only the supplied version, do not compare with missing versions unless clearly referenced in the supplied data
+- be concrete and operational, not generic praise
